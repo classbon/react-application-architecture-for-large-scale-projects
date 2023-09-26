@@ -1,8 +1,8 @@
-'use client'
+'use client';
 export default function Error() {
     return (
-      <div className="text-red-500 text-center mt-32 font-bold">
-        <h2>Something went wrong</h2>
-      </div>
+        <div className="text-3xl flex justify-center items-center w-full text-red-800">
+        <h1>error</h1>
+        </div>
     )
-  }
+}
