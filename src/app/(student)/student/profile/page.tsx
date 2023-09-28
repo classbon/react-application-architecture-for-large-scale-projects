@@ -1,5 +1,4 @@
-export default async function Profile() {
-    return (
-        <h1>This is student profile page</h1>
-    )
-}
+const Profile = async () => {
+  return <h1>This is student profile page</h1>;
+};
+export default Profile;
