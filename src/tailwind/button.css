@@ -103,7 +103,7 @@
 
     /* outline */
     &-outline {
-        @apply border-current bg-transparent dark:text-base-content;
+        @apply border-current dark:bg-transparent dark:text-base-content;
         @media (hover: hover) {
             &:hover {
                 @apply dark:border-base-content dark:bg-base-content dark:text-base-100;
