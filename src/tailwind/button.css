@@ -170,12 +170,12 @@
     /* disabled */
     &[disabled],
     &:disabled {
-        @apply pointer-events-none border-opacity-0 dark:bg-neutral bg-opacity-20 dark:text-base-content text-opacity-20;
+        @apply pointer-events-none border-opacity-0 dark:bg-neutral dark:bg-opacity-20 dark:text-base-content dark:text-opacity-20;
     }
     @media (hover: hover) {
         &[disabled]:hover,
         &:disabled:hover {
-            @apply border-opacity-0 dark:bg-neutral bg-opacity-20 dark:text-base-content text-opacity-20;
+            @apply border-opacity-0 dark:bg-neutral dark:bg-opacity-20 dark:text-base-content dark:text-opacity-20;
         }
     }
 
