@@ -4,6 +4,12 @@ import { Loading } from "./loading";
 const meta: Meta<typeof Loading> = {
     component: Loading,
     tags: ["autodocs"],
+    decorators: [
+        (Story) => {
+          document.documentElement.classList.add('dark');
+          return <Story />;
+        },
+      ],
 };
 
 export default meta;

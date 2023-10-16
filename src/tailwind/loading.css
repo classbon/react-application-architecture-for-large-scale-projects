@@ -31,27 +31,27 @@
     }
 
     &-ghost {
-       @apply text-base;
+       @apply dark:text-base;
     }
     &-primary {
-        @apply text-primary;
+        @apply dark:text-primary;
     }
     &-secondary {
-        @apply text-secondary;
+        @apply dark:text-secondary;
     }
     &-accent {
-        @apply text-accent;
+        @apply dark:text-accent;
     }
     &-info {
-        @apply text-info;
+        @apply dark:text-info;
     }
     &-success {
-        @apply text-success;
+        @apply dark:text-success;
     }
     &-warning {
-        @apply text-warning;
+        @apply dark:text-warning;
     }
     &-error {
-        @apply text-error;
+        @apply dark:text-error;
     }
 }
