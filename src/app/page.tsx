@@ -4,7 +4,7 @@ import { Button } from "./_components/button/button";
 import { HomeHeroSection } from "./_components/home-hero-section/home-hero-section";
 import { CourseSummary } from "@/types/course-summary.interface";
 import next from "next";
-import { CourseCardList } from "./course/course-card-list";
+import { CourseCardList } from "./(courses)/_component/course-card-list";
 
 async function getNewestCourses(count: number): Promise<CourseSummary[]> {
     const res = await fetch(
