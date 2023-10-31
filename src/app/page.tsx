@@ -5,6 +5,8 @@ import { HomeHeroSection } from "./_components/home-hero-section/home-hero-secti
 import { CourseSummary } from "@/types/course-summary.interface";
 import next from "next";
 import { CourseCardList } from "./(courses)/_component/course-card-list";
+import {IconArrowLeft, IconArrowLeftFill, IconComment, IconUserProfile} from "./_components/icons/icons";
+import { colord } from 'colord';
 
 async function getNewestCourses(count: number): Promise<CourseSummary[]> {
     const res = await fetch(

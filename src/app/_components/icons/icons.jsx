@@ -1,0 +1,31 @@
+/* GENERATED FILE */
+
+export { default as IconArrowLeftFill } from './src/arrow-left-fill.tsx';
+export { default as IconArrowLeft } from './src/arrow-left.tsx';
+export { default as IconBasket } from './src/basket.tsx';
+export { default as IconCalendar } from './src/calendar.tsx';
+export { default as IconCheck } from './src/check.tsx';
+export { default as IconClock } from './src/clock.tsx';
+export { default as IconClose } from './src/close.tsx';
+export { default as IconComment } from './src/comment.tsx';
+export { default as IconDoc } from './src/doc.tsx';
+export { default as IconDot } from './src/dot.tsx';
+export { default as IconDownload } from './src/download.tsx';
+export { default as IconEnrollment } from './src/enrollment.tsx';
+export { default as IconEye } from './src/eye.tsx';
+export { default as IconFullScreen } from './src/full-screen.tsx';
+export { default as IconLeft } from './src/left.tsx';
+export { default as IconLevel } from './src/level.tsx';
+export { default as IconLogout } from './src/logout.tsx';
+export { default as IconPlay } from './src/play.tsx';
+export { default as IconQuiz } from './src/quiz.tsx';
+export { default as IconRecord } from './src/record.tsx';
+export { default as IconRefresh } from './src/refresh.tsx';
+export { default as IconRight } from './src/right.tsx';
+export { default as IconSetting } from './src/setting.tsx';
+export { default as IconStar } from './src/star.tsx';
+export { default as IconStudents } from './src/students.tsx';
+export { default as IconToc } from './src/toc.tsx';
+export { default as IconToman } from './src/toman.tsx';
+export { default as IconUserProfile } from './src/user-profile.tsx';
+export { default as IconVideo } from './src/video.tsx';
