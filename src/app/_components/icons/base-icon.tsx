@@ -5,7 +5,7 @@ import { SvgIcon } from "./icon.types";
 
 
 // eslint-disable-next-line react/display-name
-export const BaseIcon: FC<SvgIcon> = ({
+export const BaseIcon: FC<SVGAttributes<SVGElement>> = ({
   color = "currentColor",
   width= 24,
   height = 24,
@@ -30,7 +30,7 @@ export const BaseIcon: FC<SvgIcon> = ({
       {children}
     </svg>
   );
-  
+
 };
 
 export default BaseIcon;

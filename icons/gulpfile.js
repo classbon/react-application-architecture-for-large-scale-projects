@@ -66,7 +66,7 @@ gulp.task("icons_components", function () {
 
 gulp.task("icons_component_main", function (cb) {
     return fs.writeFile(
-        dest_folder + "/icons.jsx",
+        dest_folder + "/icons.ts",
         "/* GENERATED FILE */\n\n" +
             icons_component_list
                 .map((item) => {
@@ -76,7 +76,7 @@ gulp.task("icons_component_main", function (cb) {
                         return g[1].toUpperCase();
                     });
 
-                    return `export { default as Icon${module_name} } from './src/${item}.tsx';`;
+                    return `export { default as Icon${module_name} } from './src/${item}';`;
                 })
                 .join("\n"),
         cb
