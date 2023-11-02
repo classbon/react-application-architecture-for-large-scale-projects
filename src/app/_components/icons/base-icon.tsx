@@ -5,12 +5,12 @@ import { SvgIcon } from "./icon.types";
 
 
 // eslint-disable-next-line react/display-name
-export const BaseIcon: FC<SVGAttributes<SVGElement>> = ({
+export const BaseIcon: FC<SvgIcon> = ({
   color = "currentColor",
   width= 24,
   height = 24,
   children,
-  updateViewBox,
+  viewBox = '0 0 24 24',
   strokeWidth = '1.5',
   ...rest
 }) => {
@@ -19,7 +19,7 @@ export const BaseIcon: FC<SVGAttributes<SVGElement>> = ({
       xmlns="http://www.w3.org/2000/svg"
       width={width}
       height={height}
-      viewBox={updateViewBox ? `0 0 ${width} ${height}` : '0 0 24 24'}
+      viewBox={viewBox}
       fill="none"
       strokeWidth={strokeWidth}
       strokeLinecap="round"
