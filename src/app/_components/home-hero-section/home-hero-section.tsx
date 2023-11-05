@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "../button/button";
+import { IconArrowLeftFill } from "../icons/icons";
 
 export const HomeHeroSection: React.FC = () => {
     return (
@@ -18,9 +19,10 @@ export const HomeHeroSection: React.FC = () => {
                         باتجربهٔ کلاسبن می‌تونی بدون محدودیت به قله‌های بالاتر
                         صعود کنی. ما همیشه هواتو داریم.
                     </p>
-                    <div className="mt-5 flex gap-4">
-                        <Button variant="primary" size="large">
+                    <div className="mt-5 flex justify-center xl:justify-start gap-4">
+                        <Button variant="primary" size="large" className="animated-icon">
                             دوره‌های ری‌اکت و نکست
+                            <IconArrowLeftFill fill="currentColor"/>
                         </Button>
                         <Button variant="neutral" size="large">
                             مشاوره برنامه‌نویسی
