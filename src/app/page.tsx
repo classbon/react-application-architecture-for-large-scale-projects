@@ -97,8 +97,8 @@ export default async function Home() {
                 </div>
             </section>
             <section className="container py-20">
-                <div className="flex justify-between items-center">
-                    <div>
+                <div className="flex flex-col xl:flex-row gap-4 justify-center xl:justify-between items-center">
+                    <div className="text-center xl:text-right">
                         <h2 className="text-2xl font-extrabold">
                             تازه‌ترین مقاله‌های آموزشی
                         </h2>
