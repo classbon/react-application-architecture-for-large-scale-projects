@@ -48,7 +48,7 @@ export default async function Home() {
 
                     <h2
                         lang="en"
-                        className="gradient-reverse leading-[1.3] relative z-10 mx-auto inline-block text-[clamp(2rem,6vw,5.5rem)] font-black"
+                        className="gradient leading-[1.3] relative z-10 mx-auto inline-block text-[clamp(2rem,6vw,5.5rem)] font-black"
                     >
                         ReactJs & Next.js
                     </h2>
@@ -59,7 +59,7 @@ export default async function Home() {
                         ابتدای مسیر با آموزش‌های تخصصی و کاملاً کاربردی کنارت
                         هستیم.
                     </p>
-                    <div className="flex gap-3 justify-center">
+                    <div className="flex flex-col lg:flex-row items-center gap-3 justify-center">
                         <Button
                             variant="primary"
                             size="large"

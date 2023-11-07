@@ -3,8 +3,9 @@ import Image from "next/image";
 import { CourseSummary } from "@/types/course-summary.interface";
 import Link from "next/link";
 import { Badge } from "@/app/_components/badge";
-import { IconArrowLeftFill, IconClock } from "@/app/_components/icons/icons";
+
 import { Price } from "@/app/_components/price/price";
+import { IconArrowLeftFill } from '@/app/_components/icons/icons';
 
 export type CourseCardProps = CourseSummary & {};
 
