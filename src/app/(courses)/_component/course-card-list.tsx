@@ -4,6 +4,8 @@ import { CourseSummary } from "@/types/course-summary.interface";
 import { CourseCard, CourseCardProps } from "./course-card";
 
 
+
+
 type CourseCardListProps = {
   courses: CourseSummary[];
 }
