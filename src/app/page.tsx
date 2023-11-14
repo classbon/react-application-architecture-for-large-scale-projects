@@ -13,16 +13,13 @@ import { CardPlaceholder } from "./_components/placeholders";
 import { TestimonialList } from "./_components/testimonial/testimonial-list";
 import { testimonials } from "@/data/testimonials";
 
-// async function getNewestCourses(count: number): Promise<CourseSummary[]> {
-//   const res = await fetch(
-//     `${API_URL}/courses/newest/${count}`,
-//     {
-//       next: { revalidate: 24 * 60 * 60 },
-//       cache: "no-store",
-//     }
-//   );
-//   return res.json();
-// }
+async function getNewestCourses(count: number): Promise<CourseSummary[]> {
+  const res = await fetch(`${API_URL}/courses/newest/${count}`, {
+    next: { revalidate: 24 * 60 * 60 },
+    cache: "no-store",
+  });
+  return res.json();
+}
 
 async function getNewestPosts(count: number): Promise<BlogPostSummary[]> {
   const res = await fetch(`${API_URL}/blog/newest/${count}`, {
@@ -31,9 +28,13 @@ async function getNewestPosts(count: number): Promise<BlogPostSummary[]> {
   return res.json();
 }
 export default async function Home() {
+  const newestCoursesData = getNewestCourses(4);
   const newestBlogPostsData = getNewestPosts(4);
   // Wait for the promises to resolve
-  const [newestBlogPosts] = await Promise.all([newestBlogPostsData]);
+  const [newestBlogPosts, newestCourses] = await Promise.all([
+    newestBlogPostsData,
+    newestCoursesData,
+  ]);
   return (
     <>
       <HomeHeroSection />
@@ -51,9 +52,7 @@ export default async function Home() {
             برای به‌روز موندن، یاد گرفتن نکته‌های تازه ضروری‌ه!
           </p>
         </div>
-        <Suspense fallback={<CardPlaceholder count={4} className="mt-5" />}>
-          <CourseCardList courses={[]} />
-        </Suspense>
+        <CourseCardList courses={newestCourses} />
       </section>
       <section className="px-2 my-40">
         {/* <div className="sticky top-0 pt-0 text-center"> */}
