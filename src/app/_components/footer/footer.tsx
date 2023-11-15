@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export const Footer = () => {
   return (
@@ -19,38 +20,38 @@ export const Footer = () => {
         </div>
         <div className="flex flex-1 flex-col md:flex-row gap-5 md:gap-6 whitespace-nowrap">
           <div className="grid flex-1 basis-36 gap-3 place-items-center md:place-items-start">
-            <a href="/docs/install/" className="link link-hover">
+            <Link href="/docs/install/" className="link link-hover">
               آموزش ری‌اکت و نکست
-            </a>
-            <a href="/docs/customize/" className="link link-hover">
+            </Link>
+            <Link href="/docs/customize/" className="link link-hover">
               سنیور ری‌اکت
-            </a>
-            <a href="/docs/customize/" className="link link-hover">
+            </Link>
+            <Link href="/docs/customize/" className="link link-hover">
               مشاوره برنامه‌نویسی
-            </a>
+            </Link>
           </div>
 
           <div className="grid flex-1 basis-36 gap-3 place-items-center md:place-items-start">
-            <a href="/docs/themes/" className="link link-hover">
+            <Link href="/docs/themes/" className="link link-hover">
               کلاسبن در لینکدین
-            </a>
-            <a href="/docs/themes/" className="link link-hover">
+            </Link>
+            <Link href="/docs/themes/" className="link link-hover">
               کلاسبن در تلگرام
-            </a>
-            <a href="/docs/themes/" className="link link-hover">
+            </Link>
+            <Link href="/docs/themes/" className="link link-hover">
               کلاسبن در یوتیوب
-            </a>
+            </Link>
           </div>
           <div className="grid flex-1 basis-36 gap-3 place-items-center md:place-items-start">
-            <a href="/docs/themes/" className="link link-hover">
+            <Link href="/docs/themes/" className="link link-hover">
               مطالب و مقالات
-            </a>
-            <a href="/docs/themes/" className="link link-hover">
+            </Link>
+            <Link href="/docs/themes/" className="link link-hover">
               پرسش های متداول
-            </a>
-            <a href="/docs/themes/" className="link link-hover">
+            </Link>
+            <Link href="/docs/themes/" className="link link-hover">
               شرایط استفاده و حریم خصوصی
-            </a>
+            </Link>
           </div>
         </div>
       </footer>
