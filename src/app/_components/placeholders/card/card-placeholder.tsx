@@ -15,9 +15,9 @@ export const CardPlaceholder: React.FC<CardPlaceholderProps> = ({
           role="status"
           className="w-80 flex-1  rounded animate-pulse"
         >
-          <div className="flex items-center justify-center h-48 mb-4 bg-white/10 rounded">
+          <div className="flex items-center justify-center h-48 mb-4 bg-base-25 rounded">
             <svg
-              className="w-10 h-10 text-white/20"
+              className="w-10 h-10 bg-base-25"
               aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               fill="currentColor"
@@ -27,14 +27,14 @@ export const CardPlaceholder: React.FC<CardPlaceholderProps> = ({
               <path d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z" />
             </svg>
           </div>
-          <div className="h-2.5 bg-white/10 rounded-full  w-48 mb-4"></div>
-          <div className="h-2 bg-white/10 rounded-full  mb-2.5"></div>
-          <div className="h-2 bg-white/10 rounded-full mb-2.5"></div>
-          <div className="h-2 bg-white/10 rounded-full"></div>
+          <div className="h-2.5 bg-base-25 rounded-full  w-48 mb-4"></div>
+          <div className="h-2 bg-base-50 rounded-full  mb-2.5"></div>
+          <div className="h-2 bg-base-25 rounded-full mb-2.5"></div>
+          <div className="h-2 bg-base-25 rounded-full"></div>
           <div className="flex items-center mt-4 space-x-3">
             <div>
-              <div className="h-2.5 bg-white/10 rounded-full w-32 mb-2"></div>
-              <div className="w-48 h-2 bg-white/10 rounded-full"></div>
+              <div className="h-2.5 bg-base-25 rounded-full w-32 mb-2"></div>
+              <div className="w-48 h-2 bg-base-25 rounded-full"></div>
             </div>
           </div>
         </div>
