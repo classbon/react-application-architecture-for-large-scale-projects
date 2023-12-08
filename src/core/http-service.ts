@@ -50,7 +50,7 @@ httpService.interceptors.response.use(
                 if (statusCode === 404) {
                     throw {
                         ...errorData,
-                        detail: "سرویس مو.رد نظر یافت نشد",
+                        detail: "سرویس مورد نظر یافت نشد",
                     } as NotFoundError;
                 }
 
@@ -67,11 +67,11 @@ httpService.interceptors.response.use(
                         detail: "خطای سرور",
                     } as UnhandledException;
                 }
-            } else {
-                throw {
-                    detail: 'خطای شبکه'
-                } as NetworkError
-            }
+            } 
+        } else {
+            throw {
+                detail: 'خطای شبکه'
+            } as NetworkError
         }
     }
 );
