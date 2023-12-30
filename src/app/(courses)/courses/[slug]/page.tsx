@@ -9,7 +9,9 @@ import { Accordion } from "@/app/_components/accordion";
 import { Accordion as AccordionType } from "@/types/accordion";
 import CourseComments from "./_components/comments/course-comments";
 import { CourseChapter } from "@/types/course-chapter.interface";
-import { CourseCurriculum } from './_components/curriculum/course-curriculum';
+import { CourseCurriculum } from "./_components/curriculum/course-curriculum";
+import Image from "next/image";
+import { VideoPlayer } from "@/app/_components/video-player";
 
 export async function generateStaticParams() {
     const slugs = await fetch(`${API_URL}/courses/slugs`).then((res) =>
@@ -31,9 +33,6 @@ async function getCurriculum(slug: string): Promise<CourseChapter[]> {
     return res.json();
 }
 
-
-
-
 export default async function CourseDetails({
     params,
 }: {
@@ -43,15 +42,18 @@ export default async function CourseDetails({
     const courseData = getCourse(slug);
     const courseCurriculumData = getCurriculum(slug);
 
-    const [course, courseCurriculum] = await Promise.all([courseData, courseCurriculumData]);
+    const [course, courseCurriculum] = await Promise.all([
+        courseData,
+        courseCurriculumData,
+    ]);
 
     const faqs: AccordionType[] = course.frequentlyAskedQuestions.map(
-        faq => ({
+        (faq) => ({
             id: faq.id,
             title: faq.question,
-            content: faq.answer
+            content: faq.answer,
         })
-    )
+    );
 
     const tabs: Tab[] = [
         {
@@ -60,11 +62,11 @@ export default async function CourseDetails({
         },
         {
             label: "دیدگاه‌ها و پرسش",
-            content: <CourseComments/>,
+            content: <CourseComments />,
         },
         {
             label: "سوالات متداول",
-            content: <Accordion data={faqs}/>,
+            content: <Accordion data={faqs} />,
         },
     ];
 
@@ -79,18 +81,33 @@ export default async function CourseDetails({
                     {course.subTitle}
                 </h2>
 
-                <div className=" mt-5">Video Player Component</div>
+                <div className=" mt-5">
+                    {course.videoUrl ? (
+                        <VideoPlayer
+                            src={course.videoUrl}
+                            poster={`${API_URL}/picture/${course.coverImageId}`}
+                        />
+                    ) : (
+                        <Image
+                            src={`https://api.classbon.com/api/picture/${course.coverImageId}`}
+                            alt={course.title}
+                            width={550}
+                            height={327}
+                            className="w-full"
+                        />
+                    )}
+                </div>
             </div>
             <div className="col-span-10 xl:col-span-3">
                 <CourseAside {...course} />
             </div>
             <div className="col-span-10 xl:col-span-6">
-                <Tabs tabs={tabs}/>
+                <Tabs tabs={tabs} />
             </div>
             <div className="col-span-10 xl:col-span-4">
                 <div className="sticky top-5">
                     <h2 className="mb-5 text-xl">سرفصل های دوره</h2>
-                    <CourseCurriculum data={courseCurriculum}/>
+                    <CourseCurriculum data={courseCurriculum} />
                 </div>
             </div>
         </div>
