@@ -1,5 +1,7 @@
+import Link from "next/link";
+
 export default function Verify() {
-    return  <div className="text-5xl flex justify-center items-center w-full">
-    <h1>This is verify page</h1>
+    return  <div className="">
+    <Link href="/signin">Go To Signin Page</Link>
     </div>
 }
