@@ -7,3 +7,5 @@ export interface CourseChapter {
     duration: string;
     lectures: CourseLecture[];
 }
+
+
