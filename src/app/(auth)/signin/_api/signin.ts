@@ -12,7 +12,7 @@ type UseSignInOptions = {
 export const useSignIn = ({onSuccess}: UseSignInOptions) => {
    const {mutate:submit, isPending} = useMutation({
         mutationFn: signIn,
-        onSuccess: onSuccess
+        onSuccess: onSuccess,
     });
 
     return {
