@@ -3,16 +3,18 @@
 import AuthCode from "@/app/_components/auth-code/auth-code";
 import { AuthCodeRef } from "@/app/_components/auth-code/auth-code.types";
 import { Button } from "@/app/_components/button/button";
+import { Timer } from "@/app/_components/timer/timer";
 import Link from "next/link";
 import { useRef } from "react";
-import { AuthCodeProps } from '../../../_components/auth-code/auth-code.types';
-import { TimerProps } from "@/app/_components/timer/timer.types";
+
+const getTwoMinutesFromNow = () => {
+    const time = new Date();
+    time.setSeconds(time.getSeconds() + 120000);
+    return time;
+  };
 
 const VerificationForm = () => {
   const authCodeRef = useRef<AuthCodeRef>(null);
-  let s : TimerProps = {
-    
-  }
     return (
         <>
             <h5 className="text-2xl">کد تایید</h5>
@@ -27,7 +29,7 @@ const VerificationForm = () => {
                         console.log(value);
                     }}
                 />
-                Timer
+                <Timer expiryTimestamp={getTwoMinutesFromNow()}/>
                 <Button isLink={true} onClick={authCodeRef.current?.clear}>ارسال مجدد کد تایید</Button>
                 <Button type="submit" variant="primary">
                     تایید و ادامه
