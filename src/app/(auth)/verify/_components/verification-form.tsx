@@ -6,9 +6,13 @@ import { Button } from "@/app/_components/button/button";
 import Link from "next/link";
 import { useRef } from "react";
 import { AuthCodeProps } from '../../../_components/auth-code/auth-code.types';
+import { TimerProps } from "@/app/_components/timer/timer.types";
 
 const VerificationForm = () => {
   const authCodeRef = useRef<AuthCodeRef>(null);
+  let s : TimerProps = {
+    
+  }
     return (
         <>
             <h5 className="text-2xl">کد تایید</h5>
