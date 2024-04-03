@@ -5,11 +5,11 @@ import { Textbox } from "@/app/_components/textbox";
 import { SignIn } from "../types/signin.types";
 import { useForm } from "react-hook-form";
 import { TextInput } from "@/app/_components/form-input";
-import { useSignIn } from "../_api/signin";
 import { useRouter } from "next/navigation";
 import {zodResolver} from '@hookform/resolvers/zod';
 import { useNotificationStore } from '../../../../stores/notification.store';
 import { signInSchema } from "../types/signin.schema";
+import { signInAction } from "@/actions/auth";
 
 const SignInForm = () => {
     const {
@@ -25,18 +25,17 @@ const SignInForm = () => {
 
     const showNotification = useNotificationStore(state => state.showNotification);
 
-    const signIn = useSignIn({
-        onSuccess: () => {
-            router.push(`/verify?mobile=${getValues('mobile')}`);
-            showNotification({
-                message: 'کد تایید به شماره شما ارسال شد',
-                type: 'info'
-            })
-        }
-    })
+
+    // router.push(`/verify?mobile=${getValues('mobile')}`);
+    // showNotification({
+    //     message: 'کد تایید به شماره شما ارسال شد',
+    //     type: 'info'
+    // })
 
     const onSubmit = (data: SignIn) => {
-        signIn.submit(data);
+
+        signInAction(data.mobile);
+        // signIn.submit(data);
     }
 
     return (
@@ -45,14 +44,14 @@ const SignInForm = () => {
             <p className="mt-2">
                 دنیای شگفت انگیز برنامه نویسی در انتظار شماست!
             </p>
-            <form className="flex flex-col gap-6 mt-16" onSubmit={handleSubmit(onSubmit)}>
+            <form  className="flex flex-col gap-6 mt-16" onSubmit={handleSubmit(onSubmit)}>
                 <TextInput<SignIn>
                   register={register}
                   name={"mobile"}
                   errors={errors}
                 />
 
-                <Button type="submit" variant="primary" isLoading={signIn.isPending}>
+                <Button type="submit" variant="primary">
                     تایید و دریافت کد
                 </Button>
             </form>
