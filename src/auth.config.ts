@@ -5,7 +5,7 @@ export const authConfig = {
         signIn: '/signin',
     },
     callbacks: {
-
+        
     },
     providers: []
 

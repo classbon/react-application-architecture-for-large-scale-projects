@@ -67,10 +67,7 @@ export const {
             return token;
         },
         async session({ session, token }) {
-            console.log("session.user");
             Object.assign(session.user, token.user ?? {});
-            session.user.email = 'classbon3200@gmail.com';
-            console.log(JSON.stringify(session));
             return session;
         },
     },
