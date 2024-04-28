@@ -63,10 +63,11 @@ export const {
                 token.user = jwtDecode<UserToken>(user.accessToken);
                 token.user.accessToken = user.accessToken;
             }
-            // console.log(token);
+            
             return token;
         },
         async session({ session, token }) {
+            console.log(token);
             Object.assign(session.user, token.user ?? {});
             return session;
         },
