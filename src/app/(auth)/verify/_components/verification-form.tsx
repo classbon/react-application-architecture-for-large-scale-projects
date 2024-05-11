@@ -13,6 +13,8 @@ import { useForm } from "react-hook-form";
 import { VerifyUserModel } from "../_types/verify-user.type";
 import { useFormState } from "react-dom";
 import { sendAuthCode, verify } from "@/actions/auth";
+import { getSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 const getTwoMinutesFromNow = () => {
     const time = new Date();
@@ -25,6 +27,7 @@ const VerificationForm = ({mobile}: {mobile: string}) => {
   const authCodeRef = useRef<AuthCodeRef>(null);
   const timerRef = useRef<TimerRef>(null);
 
+
   const {handleSubmit, setValue, register, formState: {isValid}} = useForm<VerifyUserModel>();
 
   const showNotification = useNotificationStore(state => state.showNotification);
@@ -34,10 +37,26 @@ const VerificationForm = ({mobile}: {mobile: string}) => {
 
   const [verifyPendingState, startTransition] = useTransition();
 
+  const router = useRouter();
+
   const params = useSearchParams();
   const username = params.get('mobile')!;
 
   useEffect(() => {
+    if (verifyState && !verifyState.isSuccess) {
+        showNotification({
+            message: '',
+            type: 'error'
+        });
+    }
+    else if(verifyState?.isSuccess) {
+        const fetchSession = async () => await getSession();
+        fetchSession();
+        router.push('/student/courses');
+    }
+  })
+
+  useEffect(() => { 
     if (
         sendAuthCodeState &&
         !sendAuthCodeState.isSuccess &&
@@ -59,12 +78,12 @@ const VerificationForm = ({mobile}: {mobile: string}) => {
 
   const onSubmit = (data: VerifyUserModel) => {
     data.username = username;
-    const formData = new FormData();
-    formData.append('username', data.username);
-    formData.append('code', data.code);
 
     startTransition(async() => {
-        verifyAction(formData);
+        verifyAction({
+            username: data.username,
+            code: data.code
+        });
     });
   }
 
