@@ -8,7 +8,7 @@ import { createData } from "@/core/http-service/http-service";
 import { SignIn } from "@/app/(auth)/signin/types/signin.types";
 import { SendAuthCode, VerifyUserModel } from "@/app/(auth)/verify/_types/verify-user.type";
 import { Problem } from "@/types/http-errors.interface";
-import { signIn, signOut } from "@/auth";
+import { AuthroizeError, signIn, signOut } from "@/auth";
 
 export async function signInAction(
     formState: OperationResult<string> | null,
@@ -56,8 +56,13 @@ export async function verify(prevState: OperationResult<void> | undefined, model
             isSuccess: true,
         } satisfies OperationResult<void>
     } catch (error) {
-        // console.log(error);
-    //    throw new Error('');
+      if (error instanceof AuthroizeError) {
+        return {
+            isSuccess: false,
+            error: error.problem!
+        } satisfies OperationResult<void>
+      }
+      throw new Error('');
     }
 }
 

@@ -43,18 +43,19 @@ const VerificationForm = ({mobile}: {mobile: string}) => {
   const username = params.get('mobile')!;
 
   useEffect(() => {
-    if (verifyState && !verifyState.isSuccess) {
+    if (verifyState && !verifyState.isSuccess && verifyState?.error?.detail) {
         showNotification({
-            message: '',
+            message: verifyState?.error.detail,
             type: 'error'
         });
     }
     else if(verifyState?.isSuccess) {
+        debugger;
         const fetchSession = async () => await getSession();
         fetchSession();
         router.push('/student/courses');
     }
-  })
+  }, [verifyState, showNotification, router])
 
   useEffect(() => { 
     if (
