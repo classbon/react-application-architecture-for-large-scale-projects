@@ -12,7 +12,7 @@ export const BlogPostCardList: React.FC<BlogPostCardListProps> = async ({
 }) => {
   return (
     <div className="flex flex-wrap justify-center xl:justify-start gap-6 mt-10">
-      {posts?.map((post) => (
+      {posts?.map?.((post) => (
         <BlogPostCard key={`course-${post.slug}`} {...post} />
       ))}
     </div>
