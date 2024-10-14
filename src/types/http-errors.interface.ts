@@ -1,8 +1,8 @@
 interface Problem {
-    title: string;
-    statusCode: number;
-    detail?: string;
-    errors?: Record<string, string[]>;
+  title: string;
+  status: number;
+  detail?: string;
+  errors?: Record<string, string[]>;
 }
 
 interface BadRequestError extends Problem {}
@@ -12,12 +12,22 @@ interface NotFoundError extends Problem {}
 interface UnhandledException extends Problem {}
 interface NetworkError extends Problem {}
 
+type ApiError =
+  | Problem
+  | BadRequestError
+  | UnauthorizedError
+  | ValidationError
+  | NotFoundError
+  | UnhandledException
+  | NetworkError;
+
 export type {
-    Problem,
-    BadRequestError,
-    UnauthorizedError,
-    ValidationError,
-    NotFoundError,
-    UnhandledException,
-    NetworkError
+  ApiError,
+  Problem,
+  BadRequestError,
+  UnauthorizedError,
+  ValidationError,
+  NotFoundError,
+  UnhandledException,
+  NetworkError,
 };
