@@ -1,3 +1,66 @@
+/* globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* Base Colors */
+  --current: currentColor;
+  --transparent: transparent;
+  --white: #F9F9F9;
+  --primary: #007BEC;
+  --secondary: #6c5ce7;
+  --accent: #1FB2A5;
+  --neutral: #2a323c;
+  --info: #3abff8;
+  --success: #36d399;
+  --warning: #fbbd23;
+  --error: #f87272;
+  --gradient-first: #34eaa0;
+  --gradient-second: #0fa2e9;
+
+  /* Generated Colors */
+  --primary-focus: color-mix(in srgb, var(--primary), black 7%);
+  --primary-content: color-mix(in srgb, var(--primary), white 80%);
+  --secondary-focus: color-mix(in srgb, var(--secondary), black 7%);
+  --secondary-content: color-mix(in srgb, var(--secondary), white 80%);
+  --accent-focus: color-mix(in srgb, var(--accent), black 7%);
+  --accent-content: color-mix(in srgb, var(--accent), white 80%);
+  --neutral-focus: color-mix(in srgb, var(--neutral), black 3%);
+  --neutral-content: color-mix(in srgb, var(--neutral), white 80%);
+  --info-content: color-mix(in srgb, var(--info), black 80%);
+  --success-content: color-mix(in srgb, var(--success), black 80%);
+  --warning-content: color-mix(in srgb, var(--warning), black 80%);
+  --error-content: color-mix(in srgb, var(--error), black 80%);
+}
+
+/* Apply Colors to Tailwind */
+@layer base {
+  :root {
+    --color-current: var(--current);
+    --color-transparent: var(--transparent);
+    --color-white: var(--white);
+    --color-primary: var(--primary);
+    --color-primary-content: var(--primary-content);
+    --color-primary-focus: var(--primary-focus);
+    --color-secondary: var(--secondary);
+    --color-secondary-content: var(--secondary-content);
+    --color-secondary-focus: var(--secondary-focus);
+    --color-accent: var(--accent);
+    --color-accent-content: var(--accent-content);
+    --color-accent-focus: var(--accent-focus);
+    --color-neutral: var(--neutral);
+    --color-neutral-content: var(--neutral-content);
+    --color-neutral-focus: var(--neutral-focus);
+    --color-info: var(--info);
+    --color-info-content: var(--info-content);
+    --color-success: var(--success);
+    --color-success-content: var(--success-content);
+    --color-warning: var(--warning);
+    --color-warning-content: var(--warning-content);
+    --color-error: var(--error);
+    --color-error-content: var(--error-content);
+    --color-gradient-first: var(--gradient-first);
+    --color-gradient-second: var(--gradient-second);
+  }
+}
