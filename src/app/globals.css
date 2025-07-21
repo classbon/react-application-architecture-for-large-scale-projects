@@ -2,7 +2,7 @@
 
 :root {
   /* Base Colors */
-  --clb-current: currentColor;
+  --current: currentColor;
   --clb-c-transparent: transparent;
   --clb-c-white: #F9F9F9;
   --clb-c-primary: #007BEC;
