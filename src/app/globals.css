@@ -2,23 +2,23 @@
 
 :root {
   /* Base Colors */
-  --current: currentColor;
-  --transparent: transparent;
-  --white: #F9F9F9;
-  --primary: #007BEC;
-  --secondary: #6c5ce7;
-  --accent: #1FB2A5;
-  --neutral: #2a323c;
-  --info: #3abff8;
-  --success: #36d399;
-  --warning: #fbbd23;
-  --error: #f87272;
-  --gradient-first: #34eaa0;
-  --gradient-second: #0fa2e9;
+  --clb-current: currentColor;
+  --clb-c-transparent: transparent;
+  --clb-c-white: #F9F9F9;
+  --clb-c-primary: #007BEC;
+  --clb-c-secondary: #6c5ce7;
+  --clb-c-accent: #1FB2A5;
+  --clb-c-neutral: #2a323c;
+  --clb-c-info: #3abff8;
+  --clb-c-success: #36d399;
+  --clb-c-warning: #fbbd23;
+  --clb-c-error: #f87272;
+  --clb-c-gradient-first: #34eaa0;
+  --clb-c-gradient-second: #0fa2e9;
 
   /* Generated Colors */
-  --primary-focus: color-mix(in srgb, var(--primary), black 7%);
-  --primary-content: color-mix(in srgb, var(--primary), white 80%);
+  /* --clb-c-primary-focus: color-mix(in srgb, var(--clb-c-primary), black 7%);
+  --clb-c-primary-content: color-mix(in srgb, var(--clb-c-primary), white 80%);
   --secondary-focus: color-mix(in srgb, var(--secondary), black 7%);
   --secondary-content: color-mix(in srgb, var(--secondary), white 80%);
   --accent-focus: color-mix(in srgb, var(--accent), black 7%);
@@ -28,7 +28,7 @@
   --info-content: color-mix(in srgb, var(--info), black 80%);
   --success-content: color-mix(in srgb, var(--success), black 80%);
   --warning-content: color-mix(in srgb, var(--warning), black 80%);
-  --error-content: color-mix(in srgb, var(--error), black 80%);
+  --error-content: color-mix(in srgb, var(--error), black 80%); */
 }
 
 /* Apply Colors to Tailwind */
