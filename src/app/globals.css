@@ -62,14 +62,13 @@
       --color-gradient-second: var(--clb-c-gradient-second);
   }
 
+
   @layer base {
-      html {
+      body {
           font-family: var(--font-yekanbakh);
       }
 
       :lang(en) {
-          font-family: var(--font-figtree);
+        font-family: var(--font-figtree);
       }
-
-
   }
