@@ -28,7 +28,7 @@ export const Colors: React.FC = () => {
     "gradient-second": "bg-gradient-second",
   };
   return (
-    <div className="flex flex-wrap justify-center p-4" dir="ltr">
+    <div className="flex flex-wrap justify-center p-4" dir="ltr" lang="en">
       {Object.entries(colors).map(([name, color]) => (
 
         <div
