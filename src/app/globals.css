@@ -1,6 +1,5 @@
   @import "tailwindcss";
-  @import '../tailwind/button.css';
-
+  @import '../tailwind/components.css';
   @custom-variant dark (&:where(.dark, .dark *));
 
   :root {
