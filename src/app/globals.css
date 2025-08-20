@@ -1,6 +1,11 @@
   @import "tailwindcss";
-  @import '../tailwind/components.css';
+
+  @import '../tailwind/components/components.css';
+
   @custom-variant dark (&:where(.dark, .dark *));
+
+
+
 
   :root {
       /* Base Colors */
