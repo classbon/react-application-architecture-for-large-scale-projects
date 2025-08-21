@@ -24,6 +24,7 @@ export const BrandColors: Story = {
             <Button variant="secondary">Secondary</Button>
             <Button variant="accent">Accent</Button>
             <Button variant="ghost">Ghost</Button>
+            
             <Button isLink={true}>Link</Button>
         </>
     ),
@@ -244,17 +245,17 @@ export const IconButton: Story = {
     ),
 };
 
-export const ButtonWithLoading: Story = {
-    render: () => (
-        <>
-            <Button variant="neutral" isLoading={true} loadingText="Loading">
-            </Button>
-            <Button variant="neutral"  isLoading={true} loadingType={"ring"} loadingText="Loading">
-            </Button>
-            <Button variant="primary" isLoading={true} loadingText="Loading">
-            </Button>
-            <Button variant="accent"  isOutline isLoading={true} loadingType={"ring"} loadingText="Loading">
-            </Button>
-        </>
-    ),
-};
+// export const ButtonWithLoading: Story = {
+//     render: () => (
+//         <>
+//             <Button variant="neutral" isLoading={true} loadingText="Loading">
+//             </Button>
+//             <Button variant="neutral"  isLoading={true} loadingType={"ring"} loadingText="Loading">
+//             </Button>
+//             <Button variant="primary" isLoading={true} loadingText="Loading">
+//             </Button>
+//             <Button variant="accent"  isOutline isLoading={true} loadingType={"ring"} loadingText="Loading">
+//             </Button>
+//         </>
+//     ),
+// };
