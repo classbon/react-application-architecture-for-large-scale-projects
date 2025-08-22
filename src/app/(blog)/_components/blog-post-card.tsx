@@ -9,7 +9,7 @@ export type BlogPostCardProps = BlogPostSummary & {};
 
 export const BlogPostCard: React.FC<BlogPostCardProps> = ({
   title,
-  thumbnailUrl,
+  coverImage,
   studyTime,
   author,
   postDate,
@@ -18,13 +18,14 @@ export const BlogPostCard: React.FC<BlogPostCardProps> = ({
   isNew,
   slug
 }) => {
+  console.log(coverImage);
   return (
     <div className="card">
       {
         isNew && <Badge variant="ghost" size="small" className="absolute right-2 top-2 !opacity-100">جدید</Badge>
       }
       <figure>
-        <Image src={thumbnailUrl} alt={title} width={550} height={327} />
+        <Image src={coverImage} alt={title} width={550} height={327} />
       </figure>
       <div className="card-body">
         <Link href={`/blog/${slug}`} className="card-title mb-auto">
