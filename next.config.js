@@ -10,6 +10,7 @@ const nextConfig = {
                 protocol: "https",
                 hostname: "minio-classbon.darkube.app",
             },
+
         ],
     },
 };
