@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Badge } from "@/app/_components/badge";
 
 import { Price } from "@/app/_components/price/price";
-import { IconArrowLeftFill } from '@/app/_components/icons/icons';
+import { IconArrowLeftFill, IconClock } from '@/app/_components/icons/icons';
 
 export type CourseCardProps = CourseSummary & {};
 
