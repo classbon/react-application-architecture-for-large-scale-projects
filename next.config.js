@@ -8,12 +8,9 @@ const nextConfig = {
             },
             {
                 protocol: "https",
-                hostname: "classbon-blog.s3.ir-thr-at1.arvanstorage.ir",
+                hostname: "minio-classbon.darkube.app",
             },
-            {
-                protocol: "https",
-                hostname: "classbon-blog.s3.ir-thr-at1.arvanstorage.com",
-            },
+
         ],
     },
 };
