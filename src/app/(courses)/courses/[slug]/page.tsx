@@ -28,7 +28,7 @@ export default async function CourseDetails({
 }: {
     params: { slug: string };
 }) {
-    const { slug } = params;
+    const { slug } = await params;
     const course = await getCourse(slug);
 
     const faqs: AccordionType[] = course.frequentlyAskedQuestions.map(
