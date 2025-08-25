@@ -39,7 +39,7 @@ export const NotificationToast: React.FC<NotificationToastProps> = ({
     return () => clearInterval(intervalId);
   }, [duration]);
   return (
-    <div className="notification">
+    <div className="notification show-notification">
       <div className={`notification-icon ${notificationTypes[type]}`}>
         {notificationIcons[type]}
       </div>

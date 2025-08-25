@@ -87,6 +87,8 @@
 }
 
 @layer base {
+  
+
     body {
         font-family: var(--font-yekanbakh);
     }
@@ -111,6 +113,7 @@
     .fade-in {
         animation: fadeIn 0.8s ease forwards;
     }
+
 }
 
 @layer utilities {
