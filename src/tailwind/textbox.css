@@ -1,13 +1,13 @@
 .textbox {
-    @apply h-12 px-4 text-sm leading-loose flex-shrink dark:placeholder-base-content placeholder-opacity-50;
+    @apply h-12 px-4 text-sm leading-loose flex-shrink dark:placeholder-base-content ;
     @apply border dark:border-base-25 bg-transparent rounded-lg text-base;
     &:focus {
         @apply outline outline-2 outline-offset-2 ;
     }
     &-ghost {
-        @apply bg-opacity-5;
+        /* @apply bg-opacity-5; */
         &:focus {
-            @apply bg-opacity-100 dark:outline-primary dark:border-primary;
+            @apply  dark:outline-primary dark:border-primary;
             box-shadow: none;
         }
     }
@@ -68,6 +68,6 @@
     &-disabled,
     &:disabled,
     &[disabled] {
-        @apply cursor-not-allowed dark:border-base-200 dark:bg-base-200 text-opacity-20 dark:placeholder-base-content placeholder-opacity-20;
+        @apply cursor-not-allowed dark:border-base-200 dark:bg-base-200  dark:placeholder-base-content;
     }
 }
