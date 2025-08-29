@@ -7,9 +7,11 @@ import { useForm } from "react-hook-form";
 import { TextInput } from "@/app/_components/form-input";
 import { useSignIn } from "../_api/signin";
 import { useRouter } from "next/navigation";
-import {zodResolver} from '@hookform/resolvers/zod';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useNotificationStore } from '../../../../stores/notification.store';
 import { signInSchema } from "../types/signin.schema";
+import { useTransition } from "react";
+import { singInAction } from "@/app/_actions/auth-actions";
 
 const SignInForm = () => {
     const {
@@ -22,6 +24,8 @@ const SignInForm = () => {
     });
 
     const router = useRouter();
+
+    const [isPending, startTransition] = useTransition();
 
     const showNotification = useNotificationStore(state => state.showNotification);
 
@@ -36,7 +40,11 @@ const SignInForm = () => {
     })
 
     const onSubmit = (data: SignIn) => {
-        signIn.submit(data);
+        // signIn.submit(data);
+        startTransition(async () => {
+            
+            const response = await singInAction(data);
+        })
     }
 
     return (
@@ -47,9 +55,9 @@ const SignInForm = () => {
             </p>
             <form className="flex flex-col gap-6 mt-16" onSubmit={handleSubmit(onSubmit)}>
                 <TextInput<SignIn>
-                  register={register}
-                  name={"mobile"}
-                  errors={errors}
+                    register={register}
+                    name={"mobile"}
+                    errors={errors}
                 />
 
                 <Button type="submit" variant="primary" isLoading={signIn.isPending}>
