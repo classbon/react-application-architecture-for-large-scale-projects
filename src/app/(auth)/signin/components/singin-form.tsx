@@ -42,8 +42,16 @@ const SignInForm = () => {
     const onSubmit = (data: SignIn) => {
         // signIn.submit(data);
         startTransition(async () => {
-            
+
             const response = await singInAction(data);
+            if (response.isSuccess) {
+                console.log(response.response);
+            } else {
+                showNotification({
+                    message: response.error?.detail!,
+                    type: 'error'
+                })
+            }
         })
     }
 
@@ -60,7 +68,7 @@ const SignInForm = () => {
                     errors={errors}
                 />
 
-                <Button type="submit" variant="primary" isLoading={signIn.isPending}>
+                <Button type="submit" variant="primary" isLoading={isPending}>
                     تایید و دریافت کد
                 </Button>
             </form>
